@@ -8,14 +8,14 @@
 <style>
   :root{
     --bg:#f6f3ee; --card:#fff; --ink:#1f1d1a; --sub:#6f6a62; --line:#e7e1d8;
-    --accent:#2f5d50; --accent-ink:#fff; --toss:#3182f6;
+    --accent:#2f5d50; --accent-soft:#e6efeb; --chip:#f1ede6;
   }
   *{box-sizing:border-box}
   html,body{margin:0}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;
     background:var(--bg); color:var(--ink); line-height:1.5;
-    padding:max(24px,env(safe-area-inset-top)) 18px 40px;
+    padding:max(24px,env(safe-area-inset-top)) 18px calc(110px + env(safe-area-inset-bottom));
     -webkit-font-smoothing:antialiased;
   }
   main{max-width:420px;margin:0 auto}
@@ -24,41 +24,57 @@
   h1{font-size:26px;margin:6px 0 8px;letter-spacing:-.02em}
   .verse{font-size:14px;color:var(--sub);margin:0}
   .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:14px}
-  .label{font-size:13px;color:var(--sub);margin:0 0 6px;font-weight:600}
-  .bank{font-size:15px;font-weight:700;color:var(--accent)}
-  .acct{font-size:26px;font-weight:800;letter-spacing:.01em;margin:2px 0 2px;font-variant-numeric:tabular-nums}
-  .holder{font-size:14px;color:var(--sub)}
-  .btns{display:grid;gap:10px;margin-top:16px}
-  button,.btn{
-    appearance:none;border:0;border-radius:12px;padding:15px 16px;font-size:16px;font-weight:700;
-    width:100%;cursor:pointer;text-align:center;text-decoration:none;display:block;font-family:inherit;
-  }
-  .primary{background:var(--accent);color:var(--accent-ink)}
-  .toss{background:var(--toss);color:#fff}
-  .ghost{background:#f1ede6;color:var(--ink)}
+  .step{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.06em;margin:0 0 2px}
+  h2{font-size:18px;margin:0 0 14px;letter-spacing:-.01em}
+  .label{font-size:13px;color:var(--sub);margin:0 0 6px;font-weight:600;display:block}
+  .acct-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .bank{font-size:14px;font-weight:700;color:var(--accent)}
+  .acct{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+  .holder{font-size:13px;color:var(--sub)}
+  button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .small-btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{
-    border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;
-    font-size:14px;font-weight:600;width:auto;color:var(--ink)
-  }
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--ink)}
   .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
   input{
     width:100%;font-size:16px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);
-    font-family:inherit;margin-top:6px;background:#fff;color:var(--ink)
+    font-family:inherit;background:#fff;color:var(--ink)
   }
   input:focus{outline:2px solid var(--accent);outline-offset:1px}
-  .depositor{
-    margin-top:14px;padding:12px 14px;border-radius:12px;background:#f1ede6;
-    display:flex;justify-content:space-between;align-items:center;gap:10px
-  }
-  .depositor strong{font-size:18px}
-  .depositor button{width:auto;padding:8px 12px;font-size:14px;background:#fff;border:1px solid var(--line)}
+  .field{margin-top:16px}
+  .amount-wrap{position:relative}
+  .amount-wrap input{font-size:22px;font-weight:800;padding-right:44px;text-align:right;font-variant-numeric:tabular-nums}
+  .amount-wrap span{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:18px;font-weight:700;color:var(--sub)}
+  .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+  .quick button{border:1px solid var(--line);background:var(--chip);border-radius:10px;padding:10px 0;font-size:14px;font-weight:700;color:var(--ink)}
   .hint{font-size:13px;color:var(--sub);margin:10px 0 0}
+  .apps{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .app{
+    position:relative;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:14px 12px;
+    display:flex;align-items:center;gap:10px;text-align:left;color:var(--ink)
+  }
+  .app[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+  .logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:14px;font-weight:800;flex:none}
+  .app b{display:block;font-size:15px}
+  .app small{display:block;font-size:12px;color:var(--sub);line-height:1.3}
+  .badge{position:absolute;top:-8px;right:8px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+  .summary{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--chip);font-size:14px}
+  .summary div{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+  .summary span{color:var(--sub)}
+  .bar{
+    position:fixed;left:0;right:0;bottom:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));
+    background:linear-gradient(to top,var(--bg) 70%,rgba(246,243,238,0));
+  }
+  .go{
+    display:block;width:100%;max-width:420px;margin:0 auto;border:0;border-radius:14px;padding:17px;
+    font-size:17px;font-weight:800;background:var(--accent);color:#fff
+  }
+  .go:disabled{background:#c9c3b9}
   footer{text-align:center;font-size:13px;color:var(--sub);margin-top:22px}
   .toast{
-    position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
-    background:#1f1d1a;color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:600;
-    opacity:0;transition:.25s;pointer-events:none;white-space:nowrap
+    position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
+    background:#1f1d1a;color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:600;
+    opacity:0;transition:.25s;pointer-events:none;max-width:calc(100% - 36px);text-align:center
   }
   .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -72,20 +88,19 @@
   </header>
 
   <section class="card">
-    <p class="label">헌금 계좌</p>
-    <div class="bank">신한은행</div>
-    <div class="acct" id="acct">100-034-117245</div>
-    <div class="holder">예금주 · 자양교회</div>
-    <div class="btns">
-      <button class="primary" id="copyAcct">계좌번호 복사하기</button>
-      <a class="btn toss" id="toss" href="supertoss://send?bank=%EC%8B%A0%ED%95%9C&accountNo=100034117245&origin=qr">토스로 바로 보내기</a>
+    <div class="acct-row">
+      <div>
+        <div class="bank">신한은행 · 예금주 자양교회</div>
+        <div class="acct">100-034-117245</div>
+      </div>
+      <button class="small-btn" id="copyAcct">복사</button>
     </div>
-    <p class="hint">계좌번호를 복사한 뒤 사용하시는 은행 앱에서 이체하시면 돼요.</p>
   </section>
 
   <section class="card">
-    <p class="label">입금자명 만들기</p>
-    <div class="chips" id="chips" role="group" aria-label="헌금 종류">
+    <p class="step">STEP 1</p>
+    <h2>헌금 종류와 이름</h2>
+    <div class="chips" id="types" role="group" aria-label="헌금 종류">
       <button class="chip" aria-pressed="true">주일</button>
       <button class="chip" aria-pressed="false">십일조</button>
       <button class="chip" aria-pressed="false">감사</button>
@@ -93,57 +108,188 @@
       <button class="chip" aria-pressed="false">건축</button>
       <button class="chip" aria-pressed="false">절기</button>
     </div>
-    <label class="label" for="name" style="display:block;margin-top:16px">이름</label>
-    <input id="name" type="text" placeholder="홍길동" autocomplete="name" maxlength="10">
-    <div class="depositor">
-      <span>입금자명 <strong id="dep">이름주일</strong></span>
-      <button id="copyDep">복사</button>
+    <div class="field">
+      <label class="label" for="name">이름</label>
+      <input id="name" type="text" placeholder="홍길동" autocomplete="name" maxlength="10">
     </div>
-    <p class="hint">이체할 때 ‘받는 분에게 표시’ 칸에 위 입금자명을 적어 주세요.</p>
+  </section>
+
+  <section class="card">
+    <p class="step">STEP 2</p>
+    <h2>헌금할 금액</h2>
+    <div class="amount-wrap">
+      <input id="amount" type="text" inputmode="numeric" placeholder="0" aria-label="금액">
+      <span>원</span>
+    </div>
+    <div class="quick" id="quick">
+      <button data-add="10000">+1만</button>
+      <button data-add="30000">+3만</button>
+      <button data-add="50000">+5만</button>
+      <button data-add="0">지우기</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <p class="step">STEP 3</p>
+    <h2>이체할 앱</h2>
+    <div class="apps" id="apps"></div>
+    <div class="summary" id="summary"></div>
+    <p class="hint" id="appHint"></p>
   </section>
 
   <footer>문의 · 청년부 회계</footer>
 </main>
+
+<div class="bar"><button class="go" id="go">헌금하기</button></div>
 <div class="toast" id="toast"></div>
 
 <script>
-  const toast = (msg) => {
-    const t = document.getElementById('toast');
-    t.textContent = msg; t.classList.add('show');
-    clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 1600);
+  const ACCOUNT = '100034117245';
+  const ACCOUNT_TEXT = '신한 100-034-117245';
+
+  // full: 계좌+금액 자동 입력 / open: 앱만 열림(계좌번호는 복사됨) / copy: 복사만
+  const APPS = [
+    { id:'toss', name:'토스', color:'#3182f6', fg:'#fff', mark:'T', level:'full',
+      ios:(amt)=>`supertoss://send?amount=${amt}&bank=${encodeURIComponent('신한')}&accountNo=${ACCOUNT}&origin=qr`,
+      pkg:'viva.republica.toss' },
+    { id:'kakaobank', name:'카카오뱅크', color:'#ffe300', fg:'#1f1d1a', mark:'K', level:'open',
+      scheme:'kakaobank', pkg:'com.kakaobank.channel' },
+    { id:'kb', name:'KB스타뱅킹', color:'#ffbc00', fg:'#1f1d1a', mark:'KB', level:'open',
+      scheme:'kbbank', pkg:'com.kbstar.kbbank' },
+    { id:'woori', name:'우리WON뱅킹', color:'#0067ac', fg:'#fff', mark:'W', level:'open',
+      scheme:'NewSmartPib', pkg:'com.wooribank.smart.npib' },
+    { id:'other', name:'다른 은행 앱', color:'#e7e1d8', fg:'#1f1d1a', mark:'+', level:'copy' },
+  ];
+  const LEVEL_TEXT = {
+    full:'계좌·금액 자동 입력',
+    open:'앱 열기 · 계좌 붙여넣기',
+    copy:'계좌번호만 복사',
   };
-  const copy = async (text, msg) => {
-    try { await navigator.clipboard.writeText(text); }
+
+  const ua = navigator.userAgent;
+  const isAndroid = /Android/i.test(ua);
+  const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  const $ = id => document.getElementById(id);
+  const toast = (msg, ms=1800) => {
+    const t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), ms);
+  };
+  const copy = async (text) => {
+    try { await navigator.clipboard.writeText(text); return true; }
     catch {
       const ta = document.createElement('textarea');
-      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      ta.value = text; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      const ok = document.execCommand('copy'); ta.remove(); return ok;
     }
-    toast(msg);
   };
 
-  document.getElementById('copyAcct').onclick = () =>
-    copy('신한 100-034-117245', '계좌번호가 복사되었어요');
-
-  // 토스 앱이 없으면 설치 페이지로
-  document.getElementById('toss').addEventListener('click', () => {
-    setTimeout(() => { if (!document.hidden) toast('토스 앱이 없으면 계좌번호를 복사해 주세요'); }, 1500);
-  });
-
+  // ---- state ----
   let type = '주일';
-  const nameEl = document.getElementById('name');
-  const depEl = document.getElementById('dep');
-  const update = () => { depEl.textContent = (nameEl.value.trim() || '이름') + type; };
-  document.getElementById('chips').addEventListener('click', (e) => {
-    const b = e.target.closest('.chip'); if (!b) return;
-    document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
-    type = b.textContent; update();
-  });
-  nameEl.addEventListener('input', update);
-  document.getElementById('copyDep').onclick = () => {
-    if (!nameEl.value.trim()) { nameEl.focus(); toast('이름을 먼저 입력해 주세요'); return; }
-    copy(depEl.textContent, '입금자명이 복사되었어요');
+  let amount = 0;
+  const last = localStorage.getItem('offering:lastApp');
+  let selected = last && APPS.some(a => a.id === last) ? last : 'toss';
+  const savedName = localStorage.getItem('offering:name');
+  if (savedName) $('name').value = savedName;
+
+  const depositor = () => ($('name').value.trim() || '이름') + type;
+  const ro = s => { const c = s.charCodeAt(s.length-1) - 0xAC00; return (c < 0 || c > 11171 || c % 28 === 0 || c % 28 === 8) ? "로" : "으로"; };
+  const fmt = n => n.toLocaleString('ko-KR');
+
+  // ---- render apps (최근 사용한 앱을 맨 앞에) ----
+  const renderApps = () => {
+    const list = [...APPS].sort((a,b) => (b.id===last) - (a.id===last));
+    $('apps').innerHTML = list.map(a => `
+      <button class="app" data-id="${a.id}" aria-pressed="${a.id===selected}">
+        ${a.id===last ? '<span class="badge">최근 사용</span>' : ''}
+        <span class="logo" style="background:${a.color};color:${a.fg}">${a.mark}</span>
+        <span><b>${a.name}</b><small>${LEVEL_TEXT[a.level]}</small></span>
+      </button>`).join('');
   };
+
+  const render = () => {
+    const app = APPS.find(a => a.id === selected);
+    $('summary').innerHTML = `
+      <div><span>받는 계좌</span><b>${ACCOUNT_TEXT}</b></div>
+      <div><span>금액</span><b>${amount ? fmt(amount)+'원' : '-'}</b></div>
+      <div><span>입금자명(받는 분 표시)</span><b>${depositor()}</b></div>`;
+    $('appHint').textContent =
+      app.level === 'full' ? '토스가 열리면 받는 계좌와 금액이 채워져 있어요. 받는 분 표시에 입금자명을 적어 주세요.' :
+      app.level === 'open' ? '계좌번호를 복사한 뒤 앱을 열어요. 앱에서 붙여넣고 금액을 입력해 주세요.' :
+      '계좌번호를 복사해 드려요. 쓰시는 은행 앱을 열어 붙여넣어 주세요.';
+    const go = $('go');
+    go.disabled = !amount;
+    go.textContent = amount ? `${fmt(amount)}원 · ${app.name}${ro(app.name)} 헌금하기` : '금액을 입력해 주세요';
+  };
+
+  // ---- events ----
+  $('types').addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    document.querySelectorAll('#types .chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+    type = b.textContent; render();
+  });
+  $('name').addEventListener('input', () => { localStorage.setItem('offering:name', $('name').value.trim()); render(); });
+
+  const amountEl = $('amount');
+  const setAmount = n => {
+    amount = Math.min(Math.max(0, n|0), 100000000);
+    amountEl.value = amount ? fmt(amount) : '';
+    render();
+  };
+  amountEl.addEventListener('input', () => setAmount(parseInt(amountEl.value.replace(/\D/g,'')) || 0));
+  $('quick').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const add = +b.dataset.add;
+    setAmount(add ? amount + add : 0);
+  });
+
+  $('apps').addEventListener('click', e => {
+    const b = e.target.closest('.app'); if (!b) return;
+    selected = b.dataset.id;
+    document.querySelectorAll('.app').forEach(x => x.setAttribute('aria-pressed', x === b));
+    render();
+  });
+
+  $('copyAcct').onclick = async () => { await copy(ACCOUNT_TEXT); toast('계좌번호가 복사되었어요'); };
+
+  const appUrl = (app) => {
+    if (isAndroid) {
+      // 안드로이드: 앱이 없으면 플레이스토어로 이동
+      const scheme = app.id === 'toss' ? 'supertoss' : app.scheme;
+      const path = app.id === 'toss' ? app.ios(amount).replace('supertoss://','') : '';
+      return `intent://${path}#Intent;scheme=${scheme};package=${app.pkg};end`;
+    }
+    return app.id === 'toss' ? app.ios(amount) : `${app.scheme}://`;
+  };
+
+  $('go').addEventListener('click', async () => {
+    if (!amount) return;
+    if (!$('name').value.trim()) { $('name').focus(); toast('이름을 먼저 입력해 주세요'); return; }
+    const app = APPS.find(a => a.id === selected);
+    localStorage.setItem('offering:lastApp', app.id);
+
+    // 토스는 계좌가 자동 입력되니 입금자명을, 나머지는 계좌번호를 복사
+    if (app.level === 'full') {
+      await copy(depositor());
+      toast(`입금자명 '${depositor()}'을 복사했어요`);
+    } else {
+      await copy(ACCOUNT_TEXT);
+      toast(app.level === 'copy' ? '계좌번호를 복사했어요. 은행 앱에서 붙여넣어 주세요' : '계좌번호를 복사했어요. 앱에서 붙여넣어 주세요', 2600);
+    }
+    if (app.level === 'copy') return;
+
+    setTimeout(() => { location.href = appUrl(app); }, 350);
+    // 앱이 안 열리면(설치 안 됨) 안내
+    setTimeout(() => {
+      if (document.hidden) return;
+      if (isIOS) toast(`${app.name} 앱이 열리지 않으면 설치되어 있는지 확인해 주세요`, 3000);
+      else if (!isAndroid) toast('휴대폰에서 열어 주세요. 계좌번호는 복사되었어요', 3000);
+    }, 2000);
+  });
+
+  renderApps();
+  render();
 </script>
 </body>
 </html>
