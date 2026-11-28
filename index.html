@@ -48,11 +48,11 @@
   }
   .glass{
     position:relative;isolation:isolate;overflow:hidden;
-    background:linear-gradient(160deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.84) 55%,rgba(255,255,255,.9) 100%);
+    background:linear-gradient(160deg,rgba(255,255,255,.38) 0%,rgba(255,255,255,.16) 55%,rgba(255,255,255,.28) 100%);
     -webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);
-    border:1px solid rgba(255,255,255,.85);
+    border:1px solid rgba(255,255,255,.75);
     box-shadow:
-      inset 0 1px 1px rgba(255,255,255,.95),
+      inset 0 1px 1px rgba(255,255,255,.9),
       inset 0 -1px 1px rgba(255,255,255,.35),
       inset 0 0 0 .5px rgba(31,29,26,.06),
       0 6px 18px rgba(31,29,26,.08),
@@ -63,7 +63,7 @@
   .glass::before{
     content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
     background:linear-gradient(180deg,rgba(255,255,255,.75) 0%,rgba(255,255,255,0) 48%);
-    opacity:.55;
+    opacity:.4;
   }
   .glass:active{transform:scale(.96)}
   .glass-tint{
@@ -100,8 +100,7 @@
     display:flex;align-items:center;gap:10px;text-align:left;color:var(--ink)
   }
   .app[aria-pressed="true"]{
-    background:linear-gradient(160deg,rgba(236,246,241,.97),rgba(212,234,224,.9));
-    border-color:rgba(47,93,80,.55);
+    border-color:rgba(47,93,80,.6);
     box-shadow:inset 0 1px 1px rgba(255,255,255,.95),0 0 0 1.5px rgba(47,93,80,.5),0 8px 20px rgba(47,93,80,.15);
   }
   .logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:14px;font-weight:800;flex:none}
@@ -117,12 +116,12 @@
   }
   .go{
     display:block;width:100%;max-width:420px;margin:0 auto;border-radius:999px;padding:17px;
-    font-size:17px;font-weight:800
+    font-size:17px;font-weight:800;color:var(--ink);
+    background:linear-gradient(160deg,rgba(255,255,255,.42) 0%,rgba(255,255,255,.2) 55%,rgba(255,255,255,.32) 100%);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.9),inset 0 -1px 1px rgba(255,255,255,.35),0 10px 28px rgba(31,29,26,.12),0 1px 2px rgba(31,29,26,.06);
   }
   .go:disabled{
-    color:var(--sub);text-shadow:none;border-color:rgba(255,255,255,.85);
-    background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(255,255,255,.8));
-    box-shadow:inset 0 1px 1px rgba(255,255,255,.95),0 6px 18px rgba(31,29,26,.08);
+    color:var(--sub);
   }
   footer{text-align:center;font-size:13px;color:var(--sub);margin-top:22px}
   .toast{
@@ -173,7 +172,7 @@
 
 </main>
 
-<div class="bar"><button class="go glass glass-tint" id="go">헌금하기</button></div>
+<div class="bar"><button class="go glass" id="go">헌금하기</button></div>
 <div class="toast" id="toast"></div>
 
 <script>
