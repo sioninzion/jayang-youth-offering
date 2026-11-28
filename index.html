@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>자양교회 청년부 온라인 헌금</title>
+<meta name="description" content="자양교회 청년부 온라인 헌금 안내">
+<style>
+  :root{
+    --bg:#f6f3ee; --card:#fff; --ink:#1f1d1a; --sub:#6f6a62; --line:#e7e1d8;
+    --accent:#2f5d50; --accent-ink:#fff; --toss:#3182f6;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.5;
+    padding:max(24px,env(safe-area-inset-top)) 18px 40px;
+    -webkit-font-smoothing:antialiased;
+  }
+  main{max-width:420px;margin:0 auto}
+  header{text-align:center;margin:12px 0 22px}
+  .eyebrow{font-size:13px;letter-spacing:.12em;color:var(--accent);font-weight:700}
+  h1{font-size:26px;margin:6px 0 8px;letter-spacing:-.02em}
+  .verse{font-size:14px;color:var(--sub);margin:0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:14px}
+  .label{font-size:13px;color:var(--sub);margin:0 0 6px;font-weight:600}
+  .bank{font-size:15px;font-weight:700;color:var(--accent)}
+  .acct{font-size:26px;font-weight:800;letter-spacing:.01em;margin:2px 0 2px;font-variant-numeric:tabular-nums}
+  .holder{font-size:14px;color:var(--sub)}
+  .btns{display:grid;gap:10px;margin-top:16px}
+  button,.btn{
+    appearance:none;border:0;border-radius:12px;padding:15px 16px;font-size:16px;font-weight:700;
+    width:100%;cursor:pointer;text-align:center;text-decoration:none;display:block;font-family:inherit;
+  }
+  .primary{background:var(--accent);color:var(--accent-ink)}
+  .toss{background:var(--toss);color:#fff}
+  .ghost{background:#f1ede6;color:var(--ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;
+    font-size:14px;font-weight:600;width:auto;color:var(--ink)
+  }
+  .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  input{
+    width:100%;font-size:16px;padding:13px 14px;border-radius:12px;border:1px solid var(--line);
+    font-family:inherit;margin-top:6px;background:#fff;color:var(--ink)
+  }
+  input:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .depositor{
+    margin-top:14px;padding:12px 14px;border-radius:12px;background:#f1ede6;
+    display:flex;justify-content:space-between;align-items:center;gap:10px
+  }
+  .depositor strong{font-size:18px}
+  .depositor button{width:auto;padding:8px 12px;font-size:14px;background:#fff;border:1px solid var(--line)}
+  .hint{font-size:13px;color:var(--sub);margin:10px 0 0}
+  footer{text-align:center;font-size:13px;color:var(--sub);margin-top:22px}
+  .toast{
+    position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
+    background:#1f1d1a;color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:600;
+    opacity:0;transition:.25s;pointer-events:none;white-space:nowrap
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">자양교회 청년부</div>
+    <h1>온라인 헌금</h1>
+    <p class="verse">“각각 그 마음에 정한 대로 할 것이요<br>인색함으로나 억지로 하지 말지니” — 고후 9:7</p>
+  </header>
+
+  <section class="card">
+    <p class="label">헌금 계좌</p>
+    <div class="bank">신한은행</div>
+    <div class="acct" id="acct">100-034-117245</div>
+    <div class="holder">예금주 · 자양교회</div>
+    <div class="btns">
+      <button class="primary" id="copyAcct">계좌번호 복사하기</button>
+      <a class="btn toss" id="toss" href="supertoss://send?bank=%EC%8B%A0%ED%95%9C&accountNo=100034117245&origin=qr">토스로 바로 보내기</a>
+    </div>
+    <p class="hint">계좌번호를 복사한 뒤 사용하시는 은행 앱에서 이체하시면 돼요.</p>
+  </section>
+
+  <section class="card">
+    <p class="label">입금자명 만들기</p>
+    <div class="chips" id="chips" role="group" aria-label="헌금 종류">
+      <button class="chip" aria-pressed="true">주일</button>
+      <button class="chip" aria-pressed="false">십일조</button>
+      <button class="chip" aria-pressed="false">감사</button>
+      <button class="chip" aria-pressed="false">선교</button>
+      <button class="chip" aria-pressed="false">건축</button>
+      <button class="chip" aria-pressed="false">절기</button>
+    </div>
+    <label class="label" for="name" style="display:block;margin-top:16px">이름</label>
+    <input id="name" type="text" placeholder="홍길동" autocomplete="name" maxlength="10">
+    <div class="depositor">
+      <span>입금자명 <strong id="dep">이름주일</strong></span>
+      <button id="copyDep">복사</button>
+    </div>
+    <p class="hint">이체할 때 ‘받는 분에게 표시’ 칸에 위 입금자명을 적어 주세요.</p>
+  </section>
+
+  <footer>문의 · 청년부 회계</footer>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+  const toast = (msg) => {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 1600);
+  };
+  const copy = async (text, msg) => {
+    try { await navigator.clipboard.writeText(text); }
+    catch {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    }
+    toast(msg);
+  };
+
+  document.getElementById('copyAcct').onclick = () =>
+    copy('신한 100-034-117245', '계좌번호가 복사되었어요');
+
+  // 토스 앱이 없으면 설치 페이지로
+  document.getElementById('toss').addEventListener('click', () => {
+    setTimeout(() => { if (!document.hidden) toast('토스 앱이 없으면 계좌번호를 복사해 주세요'); }, 1500);
+  });
+
+  let type = '주일';
+  const nameEl = document.getElementById('name');
+  const depEl = document.getElementById('dep');
+  const update = () => { depEl.textContent = (nameEl.value.trim() || '이름') + type; };
+  document.getElementById('chips').addEventListener('click', (e) => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c === b));
+    type = b.textContent; update();
+  });
+  nameEl.addEventListener('input', update);
+  document.getElementById('copyDep').onclick = () => {
+    if (!nameEl.value.trim()) { nameEl.focus(); toast('이름을 먼저 입력해 주세요'); return; }
+    copy(depEl.textContent, '입금자명이 복사되었어요');
+  };
+</script>
+</body>
+</html>
