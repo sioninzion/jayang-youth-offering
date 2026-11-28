@@ -84,7 +84,6 @@
   <header>
     <div class="eyebrow">자양교회 청년부</div>
     <h1>온라인 헌금</h1>
-    <p class="verse">“각각 그 마음에 정한 대로 할 것이요<br>인색함으로나 억지로 하지 말지니” — 고후 9:7</p>
   </header>
 
   <section class="card">
@@ -99,23 +98,6 @@
 
   <section class="card">
     <p class="step">STEP 1</p>
-    <h2>헌금 종류와 이름</h2>
-    <div class="chips" id="types" role="group" aria-label="헌금 종류">
-      <button class="chip" aria-pressed="true">주일</button>
-      <button class="chip" aria-pressed="false">십일조</button>
-      <button class="chip" aria-pressed="false">감사</button>
-      <button class="chip" aria-pressed="false">선교</button>
-      <button class="chip" aria-pressed="false">건축</button>
-      <button class="chip" aria-pressed="false">절기</button>
-    </div>
-    <div class="field">
-      <label class="label" for="name">이름</label>
-      <input id="name" type="text" placeholder="홍길동" autocomplete="name" maxlength="10">
-    </div>
-  </section>
-
-  <section class="card">
-    <p class="step">STEP 2</p>
     <h2>헌금할 금액</h2>
     <div class="amount-wrap">
       <input id="amount" type="text" inputmode="numeric" placeholder="0" aria-label="금액">
@@ -130,7 +112,7 @@
   </section>
 
   <section class="card">
-    <p class="step">STEP 3</p>
+    <p class="step">STEP 2</p>
     <h2>이체할 앱</h2>
     <div class="apps" id="apps"></div>
     <div class="summary" id="summary"></div>
@@ -186,14 +168,9 @@
   };
 
   // ---- state ----
-  let type = '주일';
   let amount = 0;
   const last = localStorage.getItem('offering:lastApp');
   let selected = last && APPS.some(a => a.id === last) ? last : 'toss';
-  const savedName = localStorage.getItem('offering:name');
-  if (savedName) $('name').value = savedName;
-
-  const depositor = () => ($('name').value.trim() || '이름') + type;
   const ro = s => { const c = s.charCodeAt(s.length-1) - 0xAC00; return (c < 0 || c > 11171 || c % 28 === 0 || c % 28 === 8) ? "로" : "으로"; };
   const fmt = n => n.toLocaleString('ko-KR');
 
@@ -212,10 +189,9 @@
     const app = APPS.find(a => a.id === selected);
     $('summary').innerHTML = `
       <div><span>받는 계좌</span><b>${ACCOUNT_TEXT}</b></div>
-      <div><span>금액</span><b>${amount ? fmt(amount)+'원' : '-'}</b></div>
-      <div><span>입금자명(받는 분 표시)</span><b>${depositor()}</b></div>`;
+      <div><span>금액</span><b>${amount ? fmt(amount)+'원' : '-'}</b></div>`;
     $('appHint').textContent =
-      app.level === 'full' ? '토스가 열리면 받는 계좌와 금액이 채워져 있어요. 받는 분 표시에 입금자명을 적어 주세요.' :
+      app.level === 'full' ? '토스가 열리면 받는 계좌와 금액이 채워져 있어요.' :
       app.level === 'open' ? '계좌번호를 복사한 뒤 앱을 열어요. 앱에서 붙여넣고 금액을 입력해 주세요.' :
       '계좌번호를 복사해 드려요. 쓰시는 은행 앱을 열어 붙여넣어 주세요.';
     const go = $('go');
@@ -224,13 +200,6 @@
   };
 
   // ---- events ----
-  $('types').addEventListener('click', e => {
-    const b = e.target.closest('.chip'); if (!b) return;
-    document.querySelectorAll('#types .chip').forEach(c => c.setAttribute('aria-pressed', c === b));
-    type = b.textContent; render();
-  });
-  $('name').addEventListener('input', () => { localStorage.setItem('offering:name', $('name').value.trim()); render(); });
-
   const amountEl = $('amount');
   const setAmount = n => {
     amount = Math.min(Math.max(0, n|0), 100000000);
@@ -265,15 +234,11 @@
 
   $('go').addEventListener('click', async () => {
     if (!amount) return;
-    if (!$('name').value.trim()) { $('name').focus(); toast('이름을 먼저 입력해 주세요'); return; }
     const app = APPS.find(a => a.id === selected);
     localStorage.setItem('offering:lastApp', app.id);
 
-    // 토스는 계좌가 자동 입력되니 입금자명을, 나머지는 계좌번호를 복사
-    if (app.level === 'full') {
-      await copy(depositor());
-      toast(`입금자명 '${depositor()}'을 복사했어요`);
-    } else {
+    // 토스는 계좌가 자동 입력되고, 나머지는 계좌번호를 복사
+    if (app.level !== 'full') {
       await copy(ACCOUNT_TEXT);
       toast(app.level === 'copy' ? '계좌번호를 복사했어요. 은행 앱에서 붙여넣어 주세요' : '계좌번호를 복사했어요. 앱에서 붙여넣어 주세요', 2600);
     }
