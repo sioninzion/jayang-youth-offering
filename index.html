@@ -92,6 +92,7 @@
   .amount-wrap{position:relative;flex:1;min-width:0}
   .amount-wrap input{font-size:22px;font-weight:800;padding-right:44px;text-align:right;font-variant-numeric:tabular-nums}
   .amount-wrap span{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:18px;font-weight:700;color:var(--sub)}
+  .amount-wrap input::placeholder{color:var(--ink);opacity:1}
   .clear{border-radius:12px;padding:0 16px;font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap;flex:none}
   .hint{font-size:13px;color:var(--sub);margin:10px 0 0}
   .apps{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
@@ -153,7 +154,7 @@
     <h2>헌금할 금액</h2>
     <div class="amount-row">
       <div class="amount-wrap">
-        <input id="amount" type="text" inputmode="numeric" value="0" aria-label="금액">
+        <input id="amount" type="text" inputmode="numeric" placeholder="0" aria-label="금액">
         <span>원</span>
       </div>
       <button class="glass clear" id="clear">지우기</button>
@@ -250,7 +251,7 @@
   const amountEl = $('amount');
   const setAmount = n => {
     amount = Math.min(Math.max(0, n|0), 100000000);
-    amountEl.value = fmt(amount);
+    amountEl.value = amount ? fmt(amount) : '';
     render();
   };
   amountEl.addEventListener('input', () => setAmount(parseInt(amountEl.value.replace(/\D/g,'')) || 0));
