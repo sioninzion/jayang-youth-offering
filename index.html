@@ -229,7 +229,7 @@
       <button class="app glass" data-id="${a.id}" aria-pressed="${a.id===selected}">
         ${a.id===last ? '<span class="badge">최근 사용</span>' : ''}
         <span class="logo" style="background:${a.color};color:${a.fg}">${a.mark}</span>
-        <span><b>${a.name}</b><small>${LEVEL_TEXT[a.level]}</small></span>
+        <span><b>${a.name}</b></span>
       </button>`).join('');
   };
 
