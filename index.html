@@ -91,7 +91,7 @@
   .amount-wrap{position:relative}
   .amount-wrap input{font-size:22px;font-weight:800;padding-right:44px;text-align:right;font-variant-numeric:tabular-nums}
   .amount-wrap span{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:18px;font-weight:700;color:var(--sub)}
-  .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+  .quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
   .quick button{border-radius:999px;padding:10px 0;font-size:14px;font-weight:700;color:var(--ink)}
   .hint{font-size:13px;color:var(--sub);margin:10px 0 0}
   .apps{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
@@ -152,11 +152,10 @@
   <section class="card">
     <h2>헌금할 금액</h2>
     <div class="amount-wrap">
-      <input id="amount" type="text" inputmode="numeric" placeholder="0" aria-label="금액">
+      <input id="amount" type="text" inputmode="numeric" value="0" aria-label="금액">
       <span>원</span>
     </div>
     <div class="quick" id="quick">
-      <button class="glass" data-add="10000">+1만</button>
       <button class="glass" data-add="30000">+3만</button>
       <button class="glass" data-add="50000">+5만</button>
       <button class="glass" data-add="0">지우기</button>
@@ -253,7 +252,7 @@
   const amountEl = $('amount');
   const setAmount = n => {
     amount = Math.min(Math.max(0, n|0), 100000000);
-    amountEl.value = amount ? fmt(amount) : '';
+    amountEl.value = fmt(amount);
     render();
   };
   amountEl.addEventListener('input', () => setAmount(parseInt(amountEl.value.replace(/\D/g,'')) || 0));
